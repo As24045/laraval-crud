@@ -12,25 +12,26 @@ class StudentController extends Controller
      */
     public function index()
     {
-        //
+        $students = Student::all();
+
+        return view('index', compact('students'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
-    {
-        //
-    }
+{
+    Student::create([
+        'name'  => $request->name,
+        'email' => $request->email,
+        'phone' => $request->phone,
+    ]);
 
+    return redirect()->route('students.index');
+}
     /**
      * Display the specified resource.
      */
